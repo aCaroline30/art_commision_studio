@@ -1,7 +1,9 @@
 package main;
 
 import BO.ClienteBO;
+import BO.ArtistaBO;
 import DTO.ClienteDTO;
+import DTO.ArtistaDTO;
 import java.util.List;
 
 public class Main {
@@ -23,6 +25,17 @@ public class Main {
         List<ClienteDTO> lista = clienteBO.listarClientes();
         for (ClienteDTO c : lista) {
             System.out.println(c.getId() + " - " + c.getNome() + " (" + c.getEmail() + ")");
+        }
+        
+        ArtistaDTO artista = new ArtistaDTO("Carlos Mendes", "carlos@estudio.com", "123456");
+        ArtistaBO artistaBO = new ArtistaBO();
+
+        if (artistaBO.cadastrar(artista)) {
+            System.out.println("Artista salvo com sucesso!");
+        }
+
+        for (ArtistaDTO a : artistaBO.listarArtistas()) {
+            System.out.println(a.getId() + " - " + a.getNome() + " (" + a.getEmail() + ")");
         }
     }
 }
