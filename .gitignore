@@ -1,0 +1,11 @@
+# Arquivos compilados e configurações do Eclipse
+bin/
+target/
+.settings/
+.classpath
+.project
+
+# Arquivos do sistema e temporários
+.DS_Store
+Thumbs.db
+*.log
