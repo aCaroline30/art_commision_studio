@@ -3,17 +3,22 @@ package main;
 import BO.ArtistaBO;
 import BO.ClienteBO;
 import BO.EncomendaBO;
+import BO.EtapaProducaoBO;
+import BO.PagamentoBO;
 import BO.TagEstiloBO;
 import BO.TipoArteBO;
 import BO.TipoArteTagBO;
 import DTO.ArtistaDTO;
 import DTO.ClienteDTO;
 import DTO.EncomendaDTO;
+import DTO.EtapaProducaoDTO;
+import DTO.PagamentoDTO;
 import DTO.TagEstiloDTO;
 import DTO.TipoArteDTO;
 import DTO.TipoArteTagDTO;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class Main {
@@ -24,6 +29,8 @@ public class Main {
         TagEstiloBO tagEstiloBO = new TagEstiloBO();
         TipoArteBO tipoArteBO = new TipoArteBO();
         EncomendaBO encomendaBO = new EncomendaBO();
+        EtapaProducaoBO etapaBO = new EtapaProducaoBO();
+        PagamentoBO pagamentoBO = new PagamentoBO();
 
         /*
         ClienteDTO novoCliente = new ClienteDTO("Lucas Oliveira", "lucas@email.com");
@@ -143,6 +150,52 @@ public class Main {
         System.out.println("\n=== VÍNCULOS TIPO_ARTE_TAG ===");
         for (TipoArteTagDTO v : tipoArteTagBO.listarTodos()) {
             System.out.println("TipoArte ID: " + v.getTipoArteId() + " <-> Tag ID: " + v.getTagId());
+        }
+
+        PagamentoDTO novoPagamento = new PagamentoDTO(
+                1, 
+                90.00,
+                "Sinal",
+                "Pix",
+                "Pago",
+                LocalDateTime.now()
+        );
+
+        if (pagamentoBO.cadastrar(novoPagamento)) {
+            System.out.println("Pagamento salvo com sucesso!");
+        }
+
+        System.out.println("\n=== PAGAMENTOS ===");
+        for (PagamentoDTO p : pagamentoBO.listarPagamentos()) {
+            System.out.println(p.getId() +
+                    " | Encomenda ID: " + p.getEncomendaId() +
+                    " | Valor: R$ " + p.getValor() +
+                    " | Tipo: " + p.getTipo() +
+                    " | Forma: " + p.getFormaPagamento() +
+                    " | Status: " + p.getStatus() +
+                    " | Data: " + p.getDataPagamento());
+        }
+        
+       
+
+        EtapaProducaoDTO novaEtapa = new EtapaProducaoDTO(
+                1,
+                "Esboço inicial",
+                "Em andamento",
+                LocalDateTime.now()
+        );
+
+        if (etapaBO.cadastrar(novaEtapa)) {
+            System.out.println("Etapa de produção salva com sucesso!");
+        }
+
+        System.out.println("\n=== ETAPAS DE PRODUÇÃO ===");
+        for (EtapaProducaoDTO ep : etapaBO.listarEtapas()) {
+            System.out.println(ep.getId() +
+                    " | Encomenda ID: " + ep.getEncomendaId() +
+                    " | Etapa: " + ep.getNomeEtapa() +
+                    " | Estado: " + ep.getStatusEtapa() +
+                    " | Atualizado em: " + ep.getDataAtualizacao());
         }
     }
 }
