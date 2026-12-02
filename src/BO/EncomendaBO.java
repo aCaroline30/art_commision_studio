@@ -30,7 +30,7 @@ public class EncomendaBO {
             return false;
         }
 
-        if (encomenda.getValorTotal() == null || encomenda.getValorTotal().compareTo(BigDecimal.ZERO) <= 0) {
+        if (encomenda.getValorTotal() <= 0) {
             System.out.println("Valor total da encomenda deve ser maior que zero.");
             return false;
         }

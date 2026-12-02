@@ -1,6 +1,5 @@
 package DTO;
 
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,7 +10,7 @@ public class EncomendaDTO {
     private int artistaId;
     private int tipoArteId;
     private String descricaoPersonalizada;
-    private BigDecimal valorTotal;
+    private double valorTotal;
     private String status;
     private Timestamp dataSolicitacao;
     private LocalDate dataEntregaPrevista;
@@ -21,7 +20,7 @@ public class EncomendaDTO {
     }
 
     public EncomendaDTO(int clienteId, int artistaId, int tipoArteId,
-                        String descricaoPersonalizada, BigDecimal valorTotal,
+                        String descricaoPersonalizada, double valorTotal,
                         LocalDate dataEntregaPrevista) {
         this.clienteId = clienteId;
         this.artistaId = artistaId;
@@ -71,11 +70,11 @@ public class EncomendaDTO {
         this.descricaoPersonalizada = descricaoPersonalizada;
     }
 
-    public BigDecimal getValorTotal() {
+    public double getValorTotal() {
         return valorTotal;
     }
 
-    public void setValorTotal(BigDecimal valorTotal) {
+    public void setValorTotal(double valorTotal) {
         this.valorTotal = valorTotal;
     }
 

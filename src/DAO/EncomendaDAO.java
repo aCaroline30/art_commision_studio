@@ -29,7 +29,7 @@ public class EncomendaDAO {
             stmt.setInt(2, encomenda.getArtistaId());
             stmt.setInt(3, encomenda.getTipoArteId());
             stmt.setString(4, encomenda.getDescricaoPersonalizada());
-            stmt.setBigDecimal(5, encomenda.getValorTotal());
+            stmt.setDouble(5, encomenda.getValorTotal());
             stmt.setString(6, statusFinal);
 
             if (encomenda.getDataEntregaPrevista() != null) {
@@ -70,7 +70,7 @@ public class EncomendaDAO {
                 e.setArtistaId(rs.getInt("artista_id"));
                 e.setTipoArteId(rs.getInt("tipo_arte_id"));
                 e.setDescricaoPersonalizada(rs.getString("descricao_personalizada"));
-                e.setValorTotal(rs.getBigDecimal("valor_total"));
+                e.setValorTotal(rs.getDouble("valor_total"));
                 e.setStatus(rs.getString("status"));
                 e.setDataSolicitacao(rs.getTimestamp("data_solicitacao"));
 

@@ -1,12 +1,18 @@
-
 package main;
+
 import BO.ArtistaBO;
 import BO.ClienteBO;
 import BO.EncomendaBO;
+import BO.TagEstiloBO;
+import BO.TipoArteBO;
+import BO.TipoArteTagBO;
 import DTO.ArtistaDTO;
 import DTO.ClienteDTO;
 import DTO.EncomendaDTO;
-import java.math.BigDecimal;
+import DTO.TagEstiloDTO;
+import DTO.TipoArteDTO;
+import DTO.TipoArteTagDTO;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -15,9 +21,10 @@ public class Main {
     public static void main(String[] args) {
         ClienteBO clienteBO = new ClienteBO();
         ArtistaBO artistaBO = new ArtistaBO();
+        TagEstiloBO tagEstiloBO = new TagEstiloBO();
+        TipoArteBO tipoArteBO = new TipoArteBO();
         EncomendaBO encomendaBO = new EncomendaBO();
 
-        // 1. CLIENTES
         /*
         ClienteDTO novoCliente = new ClienteDTO("Lucas Oliveira", "lucas@email.com");
         if (clienteBO.cadastrar(novoCliente)) {
@@ -31,7 +38,6 @@ public class Main {
             System.out.println(c.getId() + " - " + c.getNome() + " (" + c.getEmail() + ")");
         }
 
-        // 2. ARTISTAS
         /*
         ArtistaDTO novoArtista = new ArtistaDTO("Carlos Mendes", "carlos@estudio.com", "123456");
         if (artistaBO.cadastrar(novoArtista)) {
@@ -45,27 +51,69 @@ public class Main {
             System.out.println(a.getId() + " - " + a.getNome() + " (" + a.getEmail() + ")");
         }
 
-        // 3. ENCOMENDAS
-        // Pega automaticamente o ID de um cliente e de um artista já existentes no banco
-        if (!clientes.isEmpty() && !artistas.isEmpty()) {
+        /*
+        TagEstiloDTO novaTag = new TagEstiloDTO("Anime");
+        if (tagEstiloBO.cadastrar(novaTag)) {
+            System.out.println("\nTag de estilo salva com sucesso!");
+        }
+        */
+
+        System.out.println("\n=== TAGS DE ESTILO ===");
+        List<TagEstiloDTO> tags = tagEstiloBO.listarTags();
+        for (TagEstiloDTO tag : tags) {
+            System.out.println(tag.getId() + " - " + tag.getNome());
+        }
+
+        // 4. TIPOS DE ARTE
+        if (!artistas.isEmpty()) {
+            int artistaId = artistas.get(0).getId();
+
+            /*
+            TipoArteDTO novoTipoArte = new TipoArteDTO(
+                    artistaId,
+                    "Ilustracao Digital Completa",
+                    "Personagem",
+                    "Arte digital colorida com cenário simples",
+                    220.00,
+                    10
+            );
+            if (tipoArteBO.cadastrar(novoTipoArte)) {
+                System.out.println("\nTipo de arte salvo com sucesso!");
+            }
+            */
+        }
+
+        System.out.println("\n=== TIPOS DE ARTE ===");
+        List<TipoArteDTO> tiposArte = tipoArteBO.listarTiposArte();
+        for (TipoArteDTO t : tiposArte) {
+            System.out.println(t.getId() + " - " + t.getNome() +
+                    " | Categoria: " + t.getCategoriaPrincipal() +
+                    " | Preço base: R$ " + t.getPrecoBase() +
+                    " | Prazo: " + t.getPrazoEstimadoDias() + " dias" +
+                    " | Artista ID: " + t.getArtistaId());
+        }
+
+        // 5. ENCOMENDAS
+        if (!clientes.isEmpty() && !artistas.isEmpty() && !tiposArte.isEmpty()) {
             int clienteId = clientes.get(0).getId();
             int artistaId = artistas.get(0).getId();
-            int tipoArteId = 2; 
+            int tipoArteId = tiposArte.get(0).getId();
 
+            /*
             EncomendaDTO novaEncomenda = new EncomendaDTO(
                     clienteId,
                     artistaId,
                     tipoArteId,
                     "Retrato estilizado de personagem em alta resolução",
-                    new BigDecimal("180.00"),
+                    180.00,
                     LocalDate.of(2026, 12, 15)
             );
-
             if (encomendaBO.cadastrar(novaEncomenda)) {
                 System.out.println("\nEncomenda salva com sucesso!");
             }
+            */
         } else {
-            System.out.println("\nCadastre pelo menos um cliente e um artista antes de criar uma encomenda.");
+            System.out.println("\nPara cadastrar encomenda, é preciso ter ao menos 1 cliente, 1 artista e 1 tipo de arte.");
         }
 
         System.out.println("\n=== ENCOMENDAS ===");
@@ -76,6 +124,25 @@ public class Main {
                     " | TipoArte ID: " + e.getTipoArteId() +
                     " | Valor: R$ " + e.getValorTotal() +
                     " | Status: " + e.getStatus());
+        }
+        
+        TipoArteTagBO tipoArteTagBO = new TipoArteTagBO();
+
+        if (!tiposArte.isEmpty() && !tags.isEmpty()) {
+            int tipoArteId = tiposArte.get(0).getId();
+            int tagId = tags.get(0).getId();
+          
+            /*
+            TipoArteTagDTO novoVinculo = new TipoArteTagDTO(tipoArteId, tagId);
+            if (tipoArteTagBO.vincular(novoVinculo)) {
+                System.out.println("\nTag vinculada ao tipo de arte com sucesso!");
+            }
+            */
+        }
+
+        System.out.println("\n=== VÍNCULOS TIPO_ARTE_TAG ===");
+        for (TipoArteTagDTO v : tipoArteTagBO.listarTodos()) {
+            System.out.println("TipoArte ID: " + v.getTipoArteId() + " <-> Tag ID: " + v.getTagId());
         }
     }
 }
