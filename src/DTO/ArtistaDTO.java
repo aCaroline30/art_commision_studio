@@ -46,4 +46,8 @@ public class ArtistaDTO {
     public void setSenha(String senha) {
         this.senha = senha;
     }
+
+	public void setSlotsMaximos(int int1) {
+		
+	}
 }

@@ -2,33 +2,35 @@ package BO;
 
 import DAO.TagEstiloDAO;
 import DTO.TagEstiloDTO;
+import Seguranca.Autorizacao;
+import Seguranca.SessaoUsuario.Perfil;
+import java.util.ArrayList;
 import java.util.List;
 
 public class TagEstiloBO {
 
     private TagEstiloDAO tagEstiloDAO = new TagEstiloDAO();
 
-    public boolean cadastrar(TagEstiloDTO tagEstilo) {
-        if (tagEstilo == null) {
-            System.out.println("Dados da tag de estilo inválidos.");
+    public boolean cadastrar(TagEstiloDTO tag) {
+    	
+        //Apenas ADMIN ou ARTISTA podem criar tags de estilo
+        if (!Autorizacao.temPerfil(Perfil.ADMIN, Perfil.ARTISTA)) {
             return false;
         }
 
-        if (tagEstilo.getNome() == null || tagEstilo.getNome().trim().isEmpty()) {
+        if (tag == null || tag.getNome() == null || tag.getNome().trim().isEmpty()) {
             System.out.println("Nome da tag de estilo obrigatório.");
             return false;
         }
 
-        if (tagEstilo.getNome().trim().length() > 50) {
-            System.out.println("Nome da tag de estilo deve ter no máximo 50 caracteres.");
-            return false;
-        }
-
-        tagEstilo.setNome(tagEstilo.getNome().trim());
-        return tagEstiloDAO.salvar(tagEstilo);
+        tag.setNome(tag.getNome().trim());
+        return tagEstiloDAO.salvar(tag);
     }
 
     public List<TagEstiloDTO> listarTags() {
+        if (!Autorizacao.exigirLogin()) {
+            return new ArrayList<>();
+        }
         return tagEstiloDAO.listar();
     }
 }

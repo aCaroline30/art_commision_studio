@@ -10,6 +10,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ArtistaDAO {
+	
+	public ArtistaDTO autenticar(String email, String senha) {
+	    String sql = "SELECT id, nome, email, senha, slots_maximos FROM artista WHERE email = ? AND senha = ?";
+
+	    try (Connection conn = ConexaoBD.conectar();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+	        stmt.setString(1, email);
+	        stmt.setString(2, senha);
+
+	        try (ResultSet rs = stmt.executeQuery()) {
+	            if (rs.next()) {
+	                ArtistaDTO artista = new ArtistaDTO();
+	                artista.setId(rs.getInt("id"));
+	                artista.setNome(rs.getString("nome"));
+	                artista.setEmail(rs.getString("email"));
+	                artista.setSenha(rs.getString("senha"));
+	                artista.setSlotsMaximos(rs.getInt("slots_maximos"));
+	                return artista;
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        System.out.println("Erro ao autenticar artista: " + e.getMessage());
+	    }
+
+	    return null;
+	}
 
     public boolean salvar(ArtistaDTO artista) {
         String sql = "INSERT INTO artista (nome, email, senha) VALUES (?, ?, ?)";
@@ -51,5 +79,7 @@ public class ArtistaDAO {
         }
 
         return artistas;
+        
+        
     }
 }
