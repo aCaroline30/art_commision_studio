@@ -6,6 +6,7 @@ import BO.ClienteBO;
 import BO.EncomendaBO;
 import BO.EtapaProducaoBO;
 import BO.PagamentoBO;
+import BO.RelatorioBO;
 import BO.TagEstiloBO;
 import BO.TipoArteBO;
 import BO.TipoArteTagBO;
@@ -14,6 +15,7 @@ import DTO.ClienteDTO;
 import DTO.EncomendaDTO;
 import DTO.EtapaProducaoDTO;
 import DTO.PagamentoDTO;
+import DTO.RelatorioEncomendaDTO;
 import DTO.TagEstiloDTO;
 import DTO.TipoArteDTO;
 import DTO.TipoArteTagDTO;
@@ -38,6 +40,7 @@ public class Main {
     private static final EncomendaBO encomendaBO = new EncomendaBO();
     private static final PagamentoBO pagamentoBO = new PagamentoBO();
     private static final EtapaProducaoBO etapaBO = new EtapaProducaoBO();
+    private static final RelatorioBO relatorioBO = new RelatorioBO();
 
     public static void main(String[] args) {
         boolean executando = true;
@@ -119,7 +122,8 @@ public class Main {
         System.out.println("13 - Listar clientes");
         System.out.println("14 - Cadastrar artista");
         System.out.println("15 - Listar artistas");
-        System.out.println("16 - Logout");
+        System.out.println("16 - Relatorio: Resumo de encomendas");
+        System.out.println("17 - Logout");
         System.out.println("0 - Sair");
         System.out.print("Escolha uma opcao: ");
 
@@ -172,6 +176,9 @@ public class Main {
                 listarArtistas();
                 return true;
             case 16:
+                exibirRelatorioEncomendas();
+                return true;
+            case 17:
                 authBO.logout();
                 return true;
             case 0:
@@ -231,6 +238,37 @@ public class Main {
                     + " | E-mail: " + a.getEmail()
                     + " | Slots: " + a.getSlotsMaximos());
         }
+    }
+    
+    private static void exibirRelatorioEncomendas() {
+        List<RelatorioEncomendaDTO> dados = relatorioBO.gerarResumoEncomendas();
+
+        System.out.println("\n================ RELATORIO: RESUMO DE ENCOMENDAS ================");
+        if (dados.isEmpty()) {
+            System.out.println("Nenhuma encomenda encontrada para o perfil atual.");
+            System.out.println("=================================================================");
+            return;
+        }
+
+        double valorAcumulado = 0.0;
+
+        for (RelatorioEncomendaDTO item : dados) {
+            valorAcumulado += item.getValorTotal();
+            System.out.printf("ID: %d | Cliente: %s | Artista: %s | Arte: %s | Prazo: %s | Status: %s | Valor: R$ %.2f%n",
+                    item.getEncomendaId(),
+                    item.getNomeCliente(),
+                    item.getNomeArtista(),
+                    item.getNomeTipoArte(),
+                    item.getPrazoEntrega(),
+                    item.getStatus(),
+                    item.getValorTotal());
+        }
+
+        System.out.println("-----------------------------------------------------------------");
+        System.out.printf("Total de encomendas: %d | Valor total consolidado: R$ %.2f%n",
+                dados.size(),
+                valorAcumulado);
+        System.out.println("=================================================================");
     }
 
     private static void cadastrarTag() {
