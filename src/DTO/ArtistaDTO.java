@@ -5,6 +5,7 @@ public class ArtistaDTO {
     private String nome;
     private String email;
     private String senha;
+    private int slotsmaximos;
 
     public ArtistaDTO() {
     }
@@ -46,8 +47,10 @@ public class ArtistaDTO {
     public void setSenha(String senha) {
         this.senha = senha;
     }
-
-	public void setSlotsMaximos(int int1) {
-		
+    public int getSlotsMaximos() {
+    	return slotsmaximos;
+    }
+	public void setSlotsMaximos(int slotsmaximos) {
+		this.slotsmaximos = slotsmaximos;
 	}
 }
