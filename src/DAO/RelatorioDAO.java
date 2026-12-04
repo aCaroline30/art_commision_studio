@@ -18,7 +18,7 @@ public class RelatorioDAO {
 
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT e.id, c.nome AS cliente_nome, a.nome AS artista_nome, ");
-        sql.append("t.nome AS tipo_arte_nome, e.prazo_entrega, e.status, e.valor_total ");
+        sql.append("t.nome AS tipo_arte_nome, e.data_entrega_prevista, e.status, e.valor_total ");
         sql.append("FROM encomenda e ");
         sql.append("INNER JOIN cliente c ON e.cliente_id = c.id ");
         sql.append("INNER JOIN artista a ON e.artista_id = a.id ");
@@ -53,7 +53,7 @@ public class RelatorioDAO {
                     dto.setNomeArtista(rs.getString("artista_nome"));
                     dto.setNomeTipoArte(rs.getString("tipo_arte_nome"));
 
-                    Date prazo = rs.getDate("prazo_entrega");
+                    Date prazo = rs.getDate("data_entrega_prevista");
                     if (prazo != null) {
                         dto.setPrazoEntrega(prazo.toLocalDate());
                     }
